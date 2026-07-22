@@ -74,10 +74,14 @@
         <p class="rivo-sidebar__section-title">Account</p>
         <ul class="rivo-nav__list">
           <li class="rivo-nav__item">
-            <a href="{{route('login.form')}}" class="rivo-nav__link logout-link">
-              <i class="bi bi-box-arrow-right"></i>
-              <span class="rivo-nav__text">Logout</span>
-            </a>
+           <form action="{{ route('logout') }}" method="POST">
+    @csrf
+
+    <button type="submit" class="rivo-nav__link logout-link">
+        <i class="bi bi-box-arrow-right"></i>
+        <span class="rivo-nav__text">Logout</span>
+    </button>
+</form>
           </li>
         </ul>
       </nav>
