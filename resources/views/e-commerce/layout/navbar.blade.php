@@ -1,29 +1,29 @@
 <!DOCTYPE html>
 <html lang="en">
-  
+
 <!-- Mirrored from demo.graygrids.com/themes/emart/ by HTTrack Website Copier/3.x [XR&CO'2014], Mon, 06 Oct 2025 09:56:58 GMT -->
 <head>
     <meta charset="UTF-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">    
-    <meta name="viewport" content="width=device-width, initial-scale=1"> 
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="author" content="Ecommerce">
     <title>eMart - eCommerce Website Template</title>
-    
+
     <!-- Favicon -->
     <link rel="shortcut icon" href="{{asset('emart-assets')}}/img/favicon.png">
 
     <!-- Bootstrap CSS -->
-    <link rel="stylesheet" href="{{asset('emart-assets')}}/css/bootstrap.min.css" type="text/css">    
-    <link rel="stylesheet" href="{{asset('emart-assets')}}/css/bootstrap-select.min.css" type="text/css">    
+    <link rel="stylesheet" href="{{asset('emart-assets')}}/css/bootstrap.min.css" type="text/css">
+    <link rel="stylesheet" href="{{asset('emart-assets')}}/css/bootstrap-select.min.css" type="text/css">
     <!-- Font Awesome CSS -->
-    <link rel="stylesheet" href="{{asset('emart-assets')}}/fonts/font-awesome.min.css" type="text/css">   
+    <link rel="stylesheet" href="{{asset('emart-assets')}}/fonts/font-awesome.min.css" type="text/css">
     <!-- Line Icons CSS -->
-    <link rel="stylesheet" href="{{asset('emart-assets')}}/fonts/line-icons/line-icons.css" type="text/css">      
+    <link rel="stylesheet" href="{{asset('emart-assets')}}/fonts/line-icons/line-icons.css" type="text/css">
     <!-- Main Styles -->
     <link rel="stylesheet" href="{{asset('emart-assets')}}/css/main.css" type="text/css">
- 
+
     <!-- Animate CSS -->
-    <link rel="stylesheet" href="{{asset('emart-assets')}}/extras/animate.css" type="text/css">    
+    <link rel="stylesheet" href="{{asset('emart-assets')}}/extras/animate.css" type="text/css">
     <!-- Owl Carousel -->
     <link rel="stylesheet" href="{{asset('emart-assets')}}/extras/owl.carousel.css" type="text/css">
     <link rel="stylesheet" href="{{asset('emart-assets')}}/extras/owl.theme.css" type="text/css">
@@ -36,19 +36,19 @@
     <link rel="stylesheet" href="{{asset('emart-assets')}}/extras/slick.css" type="text/css">
     <link rel="stylesheet" href="{{asset('emart-assets')}}/extras/slick-theme.css" type="text/css">
     <!-- Nivo Lightbox Css -->
-    <link rel="stylesheet" href="{{asset('emart-assets')}}/extras/nivo-lightbox.css" type="text/css">    
+    <link rel="stylesheet" href="{{asset('emart-assets')}}/extras/nivo-lightbox.css" type="text/css">
     <!-- Color switcher CSS -->
     <link rel="stylesheet" href="{{asset('emart-assets')}}/css/color-switcher.css" type="text/css">
     <!-- Slicknav Css -->
-    <link rel="stylesheet" href="{{asset('emart-assets')}}/css/slicknav.css" type="text/css">  
+    <link rel="stylesheet" href="{{asset('emart-assets')}}/css/slicknav.css" type="text/css">
     <!-- Responsive CSS Styles -->
     <link rel="stylesheet" href="{{asset('emart-assets')}}/css/responsive.css" type="text/css">
-    
+
   </head>
 
-  <body>  
+  <body>
     <!-- Header Section Start -->
-    <div class="header">    
+    <div class="header">
 
       <!-- Start Top Bar -->
       <div class="top-bar">
@@ -87,7 +87,7 @@
                   <form method="post" id="form-currency">
                     <div class="btn-group toggle-wrap">
                       <span class="toggle">
-                        $USD                                              
+                        $USD
                       </span>
                       <ul class="toggle_cont pull-right">
                         <li>
@@ -106,12 +106,12 @@
                       </ul>
                     </div>
                   </form>
-                </div>                
+                </div>
                 <a href="#"><i class="icon-phone"></i> Call Us: (123) 456- 789</a>
-              </div>              
-              <div class="clear"></div>              
+              </div>
+              <div class="clear"></div>
             </div>
-            <div class="col-md-8 col-sm-10">              
+            <div class="col-md-8 col-sm-10">
               <!-- shopping cart end -->
               <div class="search-area">
                 <form>
@@ -133,13 +133,13 @@
                       </li>
                     </ul>
                     <input class="search-field" placeholder="Search here...">
-                    <a class="search-button" href="#"><i class="icon-magnifier"></i></a> 
+                    <a class="search-button" href="#"><i class="icon-magnifier"></i></a>
                   </div>
                 </form>
-              </div>            
+              </div>
 
               <div class="shop-cart">
-                <ul>                
+                <ul>
                   <li><a class="cart-icon cart-btn" href="wishlist.html"><span class="icon-heart"></span></a></li>
                   <li>
                     <a href="#" class="cart-icon cart-btn"><i class="icon-basket"></i><span class="cart-label">3</span></a>
@@ -182,17 +182,29 @@
                         </div>
                       </div>
                     </div>
-                  </li>  
-                </ul> 
-              </div>          
+                  </li>
+                </ul>
+              </div>
+
+
               <div class="account link-inline">
-                <a href="login-form.html"><i class="icon-login"></i><span class="hidden-mobile">login/register</span></a>
-              </div> 
+                @if (! Auth::check())
+
+
+
+                <a href="{{route('user.login.form')}}"><i class="icon-login"></i><span class="hidden-mobile">login/register</span></a>
+
+                @else
+                {{  "welcome " . Auth::user()->name }}
+                <a href="{{route('user.logout')}}"><i class="icon-login"></i><span class="hidden-mobile">logout</span></a>
+
+                @endif
+              </div>
             </div>
           </div>
         </div>
       </div>
-      <!-- End Top Bar -->    
+      <!-- End Top Bar -->
 
       <!-- Start  Logo & Naviagtion  -->
       <nav class="navbar navbar-default" data-spy="affix" data-offset-top="50">
@@ -205,7 +217,7 @@
               </button>
               <a class="navbar-brand" href="index-2.html">
                 <img src="{{asset('emart-assets')}}/img/logo.png" alt="">
-              </a> 
+              </a>
             </div>
             <div class="navbar-collapse collapse">
               <!-- Start Navigation List -->
@@ -215,14 +227,14 @@
                   <ul class="dropdown">
                     <li>
                       <a class="active" href="index-2.html">
-                        Home V1 
+                        Home V1
                       </a>
-                    </li>  
+                    </li>
                     <li>
                       <a href="index-3.html">
                         Home V2
                       </a>
-                    </li>      
+                    </li>
                   </ul>
                 </li>
                 <li>
@@ -263,7 +275,7 @@
                           <img src="{{asset('emart-assets')}}/img/block_menu.jpg"  alt="">
                         </span>
                       </div>
-                    </div>                    
+                    </div>
                   </div>
                 </li>
                 <li>
@@ -276,9 +288,9 @@
                             <a href="#">Normal Shop Pages</a>
                           </li>
                           <li><a href="category.html">Single Category</a></li>
-                          <li><a href="product-details.html">Product Details</a></li>                      
+                          <li><a href="product-details.html">Product Details</a></li>
                           <li><a href="shopping-cart.html">Cart Page</a></li>
-                          <li><a href="checkout.html">Checkout Page</a></li> 
+                          <li><a href="checkout.html">Checkout Page</a></li>
                           <li><a href="single-shop.html">Seller's Store</a></li>
                           <li><a href="shop-grid.html">Shop Grid Sidebar</a></li>
                           <li><a href="shop-list.html">Shop List Sidebar</a></li>
@@ -292,13 +304,13 @@
                             <a href="#">Multi-vendor Pages</a>
                           </li>
                           <li><a href="submission.html">Product Submission</a></li>
-                          <li><a href="single-shop.html">Seller Store Page</a></li>  
+                          <li><a href="single-shop.html">Seller Store Page</a></li>
                           <li><a href="edit-profile.html">Seller Account</a></li>
                           <li><a href="login.html">Log In</a></li>
                           <li><a href="shop.html">Search</a></li>
                         </ul>
                       </div>
-                    </div>                    
+                    </div>
                   </div>
                 </li>
                 <li>
@@ -315,10 +327,10 @@
                       </a>
                     </li>
                     <li>
-                      <a href="contact.html">
+                      <a href="{{route('emart.contact')}}">
                       Contact Us
                       </a>
-                    </li>                    
+                    </li>
                     <li>
                       <a href="product-details.html">
                       Product Details
@@ -363,7 +375,7 @@
                 </li>
                 <li>
                   <a href="#">Blog <span class="caret"></span></a>
-                  <ul class="dropdown">                    
+                  <ul class="dropdown">
                     <li>
                       <a href="blog.html">
                       Blog Right Sidebar
@@ -387,12 +399,12 @@
                   </ul>
                 </li>
                 <li>
-                  <a href="contact.html">
+                  <a href="{{route('emart.contact')}}">
                   Contact
                   </a>
                 </li>
               </ul>
-              <!-- End Navigation List -->               
+              <!-- End Navigation List -->
             </div>
           </div>
         </div>
@@ -407,10 +419,10 @@
             <ul class="dropdown">
               <li>
                 <a class="active" href="index-2.html">Home V1</a>
-              </li>  
+              </li>
               <li>
                 <a href="index-3.html">Home V2</a>
-              </li>    
+              </li>
             </ul>
           </li>
           <li>
@@ -444,9 +456,9 @@
                 <a href="#">Normal Shop Pages</a>
               </li>
               <li><a href="category.html">Single Category</a></li>
-              <li><a href="product-details.html">Product Details</a></li>                      
+              <li><a href="product-details.html">Product Details</a></li>
               <li><a href="shopping-cart.html">Cart Page</a></li>
-              <li><a href="checkout.html">Checkout Page</a></li> 
+              <li><a href="checkout.html">Checkout Page</a></li>
               <li><a href="single-shop.html">Seller's Store</a></li>
               <li><a href="shop-grid.html">Shop Grid Sidebar</a></li>
               <li><a href="shop-list.html">Shop List Sidebar</a></li>
@@ -454,9 +466,9 @@
               <li><a href="order.html">Order Track</a></li>
               <li class="maga-menu-title">
                 <a href="#">Multi-vendor Pages</a>
-              </li>  
+              </li>
               <li><a href="submission.html">Product Submission</a></li>
-              <li><a href="single-shop.html">Seller Store Page</a></li>  
+              <li><a href="single-shop.html">Seller Store Page</a></li>
               <li><a href="edit-profile.html">Seller Account</a></li>
               <li><a href="login.html">Log In</a></li>
               <li><a href="shop.html">Search</a></li>
@@ -472,8 +484,8 @@
                 <a href="services.html">Services</a>
               </li>
               <li>
-                <a href="contact.html">Contact Us</a>
-              </li>                    
+                <a href="{{route('emart.contact')}}">Contact Us</a>
+              </li>
               <li>
                 <a href="product-details.html">Product Details</a>
               </li>
@@ -502,7 +514,7 @@
           </li>
           <li>
             <a href="#">Blog</a>
-            <ul class="dropdown">                    
+            <ul class="dropdown">
               <li>
                 <a href="blog.html">Blog Right Sidebar</a>
               </li>
@@ -518,10 +530,10 @@
             </ul>
           </li>
           <li>
-            <a href="contact.html">Contact</a>
+            <a href="{{route('emart.contact')}}">Contact</a>
           </li>
         </ul>
         <!-- Mobile Menu End -->
       </nav>
     </div>
-    <!-- Header Section End -->    
+    <!-- Header Section End -->

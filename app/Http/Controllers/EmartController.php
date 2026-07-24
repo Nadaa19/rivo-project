@@ -2,8 +2,10 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Message;
 use App\Models\Product;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 
 class EmartController extends Controller
 {
@@ -19,16 +21,43 @@ class EmartController extends Controller
 
     }
 
-    public function contact (){}
+    public function contact ()
+    {
+        return view('e-commerce.pages.contact');
 
-    public function store_ms (Request $request){}
+    }
+
+    public function store_ms (Request $request)
+    {
+        Message::create([
+            'name'=>$request->name,
+            'email'=>$request->email,
+            'phone'=>$request->phone,
+            'message'=>$request->message,
+
+
+        ]);
+        return "<div class='alert alert-success'> ur message send successfully </div>";
+    }
 
 
     public function products(){}
 
-    public function login_form(Request $request){}
+    public function login_form(Request $request)
+    {
+        return view('e-commerce.pages.login');
+    }
 
-    public function login_check(){}
+    public function login_check(Request $request)
+    {
+        if(Auth::attempt($request->except('_token'))){
+            return to_route('emart.index');
+        }else{
+            return to_route('user.login.form');
+
+
+        }
+    }
 
     public function logout(){}
 

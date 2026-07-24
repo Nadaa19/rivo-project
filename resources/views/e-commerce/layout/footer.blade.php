@@ -27,17 +27,17 @@
           <div class="col-md-3 col-sm-6">
             <h3 class="widget-title">Product Tags</h3>
             <div class="tagcloud">
-              <a href="#" class="tag-link">Accessories</a>    
-              <a href="#" class="tag-link">Bags</a>    
-              <a href="#" class="tag-link">Bestseller</a>    
-              <a href="#" class="tag-link">Handpicked</a>    
-              <a href="#" class="tag-link">Dresses</a>    
-              <a href="#" class="tag-link">Men Fashion</a>    
-              <a href="#" class="tag-link">Sell Off</a>    
-              <a href="#" class="tag-link">Shoes</a>    
-              <a href="#" class="tag-link">Specials</a>    
-              <a href="#" class="tag-link">Tops</a>    
-              <a href="#" class="tag-link">Women Fashion</a>    
+              <a href="#" class="tag-link">Accessories</a>
+              <a href="#" class="tag-link">Bags</a>
+              <a href="#" class="tag-link">Bestseller</a>
+              <a href="#" class="tag-link">Handpicked</a>
+              <a href="#" class="tag-link">Dresses</a>
+              <a href="#" class="tag-link">Men Fashion</a>
+              <a href="#" class="tag-link">Sell Off</a>
+              <a href="#" class="tag-link">Shoes</a>
+              <a href="#" class="tag-link">Specials</a>
+              <a href="#" class="tag-link">Tops</a>
+              <a href="#" class="tag-link">Women Fashion</a>
             </div>
           </div>
           <div class="col-md-3 col-sm-6">
@@ -46,12 +46,12 @@
               <p>Quisque a nunc interdum tellus placerat cursus. Quisque facilisis dapibus facilisis! Vivamus dictum lectus ut porta volutpat.</p>
               <form class="subscribe" >
                 <input type="text" class="form-control" name="email" placeholder="Enter Email">
-                <button type="submit" class="btn btn-common">Subscribe</button>               
+                <button type="submit" class="btn btn-common">Subscribe</button>
               </form>
             </div>
           </div>
         </div>
-      </div>      
+      </div>
     </footer>
     <!-- Footer End -->
 
@@ -139,8 +139,8 @@
                 <div class="short-desc">
                   <h5 class="sub-title">Quick Overview</h5>
                   <p>There are many variations of passages of Lorem Ipsum avaable, b majority have suffered alteration in some form, by injected humour, or randomised words which don't look even slightly believable.</p>
-                </div>  
-                <!-- Product Size -->            
+                </div>
+                <!-- Product Size -->
                 <div class="product-size">
                   <h5 class="sub-title">Select Size</h5>
                   <span>S</span>
@@ -161,7 +161,7 @@
                   <a href="#"><i class="fa fa-pinterest"></i></a>
                 </div>
               </div>
-            </div>      
+            </div>
           </div>
           <!-- Product Info End -->
           <button class="md-close"><i class="icon-close"></i></button>
@@ -178,25 +178,82 @@
         <div class="sk-cube4 sk-cube"></div>
         <div class="sk-cube3 sk-cube"></div>
       </div>
-    </div>  
-        
+    </div>
+
     <!-- All js here -->
-    <script type="text/javascript" src="{{asset('emart-assets')}}/js/jquery-min.js"></script>      
+    <script type="text/javascript" src="{{asset('emart-assets')}}/js/jquery-min.js"></script>
     <script type="text/javascript" src="{{asset('emart-assets')}}/js/bootstrap.min.js"></script>
-    <script type="text/javascript" src="{{asset('emart-assets')}}/js/bootstrap-select.min.js"></script> 
+    <script type="text/javascript" src="{{asset('emart-assets')}}/js/bootstrap-select.min.js"></script>
     <script type="text/javascript" src="{{asset('emart-assets')}}/js/owl.carousel.min.js"></script>
     <script type="text/javascript" src="{{asset('emart-assets')}}/js/ion.rangeSlider.js"></script>
-    <script type="text/javascript" src="{{asset('emart-assets')}}/js/modalEffects.js"></script>   
-    <script type="text/javascript" src="{{asset('emart-assets')}}/js/classie.js"></script>    
-    <script type="text/javascript" src="{{asset('emart-assets')}}/js/nivo-lightbox.js"></script>       
+    <script type="text/javascript" src="{{asset('emart-assets')}}/js/modalEffects.js"></script>
+    <script type="text/javascript" src="{{asset('emart-assets')}}/js/classie.js"></script>
+    <script type="text/javascript" src="{{asset('emart-assets')}}/js/nivo-lightbox.js"></script>
     <script type="text/javascript" src="{{asset('emart-assets')}}/js/color-switcher.js"></script>
     <script type="text/javascript" src="{{asset('emart-assets')}}/js/slick.min.js"></script>
     <script type="text/javascript" src="{{asset('emart-assets')}}/js/jquery.slicknav.js"></script>
 
     <script type="text/javascript" src="{{asset('emart-assets')}}/js/jquery.themepunch.revolution.min.js"></script>
     <script type="text/javascript" src="{{asset('emart-assets')}}/js/jquery.themepunch.tools.min.js"></script>
-    <script type="text/javascript" src="{{asset('emart-assets')}}/js/main.js"></script>       
-    
+    <script type="text/javascript" src="{{asset('emart-assets')}}/js/main.js"></script>
+    <script>
+        $('#contactForm').submit(function(e){
+            e.preventDefault();
+            let name = $('#name').val();
+            let email = $('#email').val();
+            let phone = $('#phone').val();
+            let message = $('#message').val();
+            let _token = '{{ csrf_token()}}' ;
+
+            if(! name ){
+                $('#name').attr('placeholder' , 'plz enter ur name');
+            }
+            if(! email ){
+                $('#email').attr('placeholder' , 'plz enter ur email');
+            }
+            if(! phone ){
+                $('#phone').attr('placeholder' , 'plz enter ur phone');
+            }
+            if(! message ){
+                $('#message').attr('placeholder' , 'plz enter ur message');
+            }
+
+            if(name && email && phone && message){
+                $.ajax({
+                    url:"{{route('emart.store_ms')}}",
+                    method:"post",
+                    data:{
+                        name ,
+                        email,
+                        phone,
+                        message,
+                        _token
+                    },
+                    success:function(x){
+
+                        $('.call').html(x);
+                        
+                        $('#name').val("");
+                        $('#email').val("");
+                        $('#phone').val("");
+                        $('#message').val("");
+
+                        setTimeout(() => {
+
+                        $('.call').html("");
+
+                        }, 3000);
+
+                    },
+                    error:function(y){
+                        console.log(y);
+
+                    }
+                })
+            }
+
+        })
+    </script>
   </body>
 
 <!-- Mirrored from demo.graygrids.com/themes/emart/ by HTTrack Website Copier/3.x [XR&CO'2014], Mon, 06 Oct 2025 09:57:48 GMT -->
