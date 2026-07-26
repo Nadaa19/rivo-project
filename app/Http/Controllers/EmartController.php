@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Cart;
 use App\Models\Message;
 use App\Models\Product;
 use Illuminate\Http\Request;
@@ -61,6 +62,27 @@ class EmartController extends Controller
 
     public function logout(){}
 
+    public function add_to_cart(Request $request){
+
+        $product_id = $request->product_id;
+        $user_id = Auth::user()->id;
+        $cart = Cart::where('product_id' , $product_id)->where('user_id' , $user_id)->first();
+
+        if($cart){
+            // +1
+            $cart->increment('count');
+        }else{
+            //new insert
+            Cart::create([
+                'user_id' => $user_id,
+                'product_id' => $product_id,
+                'count'=>1
+            ]);
+
+
+        }
+        return $request ;
+    }
 
 
 

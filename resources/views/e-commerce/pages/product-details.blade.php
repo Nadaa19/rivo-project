@@ -1,4 +1,4 @@
-@include('e-commerce.layout.navbar')
+<x-navbar/>
 
 
   <!-- Single-prouduct Section Start -->
@@ -25,7 +25,7 @@
                 </li>
                 @endforeach
 
-               
+
               </ul>
             </div>
           </div>
@@ -242,4 +242,4 @@
       </div>
     </div>
     <!-- Single-prouduct-tab End -->
-@include('e-commerce.layout.footer')
+<x-footer/>

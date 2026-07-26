@@ -142,38 +142,46 @@
                 <ul>
                   <li><a class="cart-icon cart-btn" href="wishlist.html"><span class="icon-heart"></span></a></li>
                   <li>
-                    <a href="#" class="cart-icon cart-btn"><i class="icon-basket"></i><span class="cart-label">3</span></a>
+                    <a href="#" class="cart-icon cart-btn"><i class="icon-basket"></i><span class="cart-label">
+                   {{$number_rows}}
+                    </span></a>
                     <div class="cart-box">
                       <div class="popup-container">
-                        <div class="cart-entry">
+
+                        @php
+                            $total=0;
+                        @endphp
+
+
+                        @foreach ( $cart as $cartt  )
+                             <div class="cart-entry">
                           <a href="#" class="image">
-                            <img src="{{asset('emart-assets')}}/img/products/product-menu-1.jpg"  alt="">
+                            <img src="{{asset('storage/' . $cartt->product['image'][0]['imgName'])}}"  alt="">
                           </a>
                           <div class="content">
-                            <a href="#" class="title">Pullover Batwing</a>
-                            <p class="quantity">Quantity: 3</p>
-                            <span class="price">$45.00</span>
+                            <a href="#" class="title">{{$cartt->product['name']}}</a>
+                            <p class="quantity">count : {{$cartt->count}}</p>
+                            <span class="price">{{$cartt->product['price']}}</span>
                           </div>
                           <div class="button-x">
                             <i class="icon-close"></i>
                           </div>
                         </div>
-                        <div class="cart-entry">
-                          <a href="#" class="image">
-                            <img src="{{asset('emart-assets')}}/img/products/product-menu-2.jpg"  alt="">
-                          </a>
-                          <div class="content">
-                            <a href="#" class="title">Pullover Batwing</a>
-                            <p class="quantity">Quantity: 3</p>
-                            <span class="price">$90.00</span>
-                          </div>
-                          <div class="button-x">
-                            <i class="icon-close"></i>
-                          </div>
-                        </div>
+                        @php
+                            $sub_total = $cartt->count * $cartt['product']['price'];
+                            $total+=$sub_total
+                        @endphp
+                        @endforeach
+
+
+
+
+
+
+
                         <div class="summary">
                           <div class="subtotal">Sub Total</div>
-                          <div class="price-s">$210.5</div>
+                          <div class="price-s">${{$total}}.00</div>
                         </div>
                         <div class="cart-buttons">
                             <a href="#" class="btn btn-border-2">View Cart</a>

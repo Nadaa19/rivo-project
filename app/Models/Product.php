@@ -21,4 +21,9 @@ class Product extends Model
     public function image (){
         return $this->hasMany(Image::class);
     }
+
+    public function cart (){
+        return $this->hasMany(Cart::class);
+    }
+
 }

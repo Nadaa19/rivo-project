@@ -25,6 +25,7 @@ Route::controller(EmartController::class)->group(function(){
         Route::get('login/form', 'login_form')->name('user.login.form');
         Route::post('login/check', 'login_check')->name('user.login.check');
         Route::post('logout','logout')->name('user.logout');
+        Route::post('cart/add' , 'add_to_cart')->name('add.cart');
 
 });
 

@@ -1,4 +1,4 @@
-@include('e-commerce.layout.navbar')
+<x-navbar/>
 
     <!-- Main Content Start -->
     <section class="section gray-bg">
@@ -186,7 +186,10 @@
                     <span class="sticker new"><strong>{{$product['sale']}} % </strong></span>
                     <div class="actions">
                     <div class="add-to-links">
-                        <a href="#" class="btn-cart"><i class="icon-basket"></i></a>
+                        @if (Auth::check())
+                        <button product_id="{{$product->id}}" class="btn-cart add-cart"><i class="icon-basket"></i></button>
+
+                        @endif
                         <a href="#" class="btn-wish"><i class="icon-heart"></i></a>
                         <a class="btn-quickview md-trigger" href="{{route('emart.products_details' , $product->id)}}"><i class="icon-eye"></i></a>
                     </div>
@@ -934,4 +937,4 @@
     </div>
     <!-- Support Section End -->
 
-@include('e-commerce.layout.footer')
+<x-footer/>

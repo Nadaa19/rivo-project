@@ -1,4 +1,4 @@
-@include('e-commerce.layout.navbar')
+<x-navbar/>
 
    <section id="content">
       <div class="contact-info">
@@ -100,4 +100,4 @@
     </section>
 
 
-@include('e-commerce.layout.footer')
+<x-footer/>

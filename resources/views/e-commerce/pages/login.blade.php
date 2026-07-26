@@ -1,4 +1,4 @@
-@include('e-commerce.layout.navbar')
+<x-navbar/>
 
 
 
@@ -47,4 +47,4 @@
 
 
 
-@include('e-commerce.layout.footer')
+<x-footer/>

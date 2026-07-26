@@ -232,7 +232,7 @@
                     success:function(x){
 
                         $('.call').html(x);
-                        
+
                         $('#name').val("");
                         $('#email').val("");
                         $('#phone').val("");
@@ -252,6 +252,30 @@
                 })
             }
 
+        })
+    </script>
+
+    <script>
+        $(".add-cart").click(function(){
+           let product_id = $(this).attr("product_id");
+           let _token = "{{ csrf_token()}}";
+
+           $.ajax({
+            url : "{{route('add.cart')}}",
+            method : "post",
+            data : {
+                product_id ,
+                _token
+            },
+            success : function (x){
+
+                console.log('success');
+            },
+            error : function (y)
+            {
+
+            }
+           })
         })
     </script>
   </body>
