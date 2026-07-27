@@ -60,7 +60,11 @@ class EmartController extends Controller
         }
     }
 
-    public function logout(){}
+    public function logout()
+    {
+        Auth::logout();
+        return to_route('emart.index');
+    }
 
     public function add_to_cart(Request $request){
 

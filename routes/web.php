@@ -8,6 +8,8 @@ use App\Http\Middleware\AdminAuth;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Auth\ForgotPasswordController;
 use App\Http\Controllers\EmartController;
+use App\Http\Controllers\UserController;
+use App\Models\Message;
 
 Route::get('/', function () {
     return view('e-commerce.pages.index');
@@ -24,7 +26,7 @@ Route::controller(EmartController::class)->group(function(){
         Route::post('store_ms','store_ms')->name('emart.store_ms');
         Route::get('login/form', 'login_form')->name('user.login.form');
         Route::post('login/check', 'login_check')->name('user.login.check');
-        Route::post('logout','logout')->name('user.logout');
+        Route::get('logout','logout')->name('user.logout');
         Route::post('cart/add' , 'add_to_cart')->name('add.cart');
 
 });
@@ -58,9 +60,28 @@ Route::prefix('dashboard')->middleware(AdminAuth::class)->group(function(){
     return view('dashboard.pages.index');
     })->name('dashboard.index');
 
+
+
+    Route::get('message',function(){
+        $messages= Message::distinct()->get(['name','email']);
+       return view('dashboard.pages.messages',compact('messages'));
+    })->name('veiw.messages');
+
+    Route::get('chat/{email}',function($email){
+        $messages= Message::distinct()->get(['name','email']);
+        $messages_details=Message::where('email' , $email)->get();
+        Message::where('email' , $email)->update([
+            'view'=>'read'
+        ]);
+        return view('dashboard.pages.chat' ,compact('messages' , 'messages_details'));
+
+
+    })->name('chat.details');
+
     Route::resource('admin',AdminController::class);
     Route::resource('cat',CatController::class);
     Route::resource('product',ProductController::class);
+    Route::resource('user', UserController::class);
 
     Route::get('login/form',[AuthAdminController::class, 'login_form'])->name('login.form')->withoutMiddleware(AdminAuth::class);
     Route::post('login/check',[AuthAdminController::class, 'login_check'])->name('login.check')->withoutMiddleware(AdminAuth::class);

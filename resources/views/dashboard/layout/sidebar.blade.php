@@ -35,7 +35,7 @@
             </a>
           </li>
           <li class="rivo-nav__item">
-            <a href="users.html" class="rivo-nav__link">
+            <a href="{{route('user.index')}}" class="rivo-nav__link">
               <i class="bi bi-people-fill"></i>
               <span class="rivo-nav__text">Users</span>
             </a>
@@ -53,7 +53,7 @@
             </a>
           </li>
           <li class="rivo-nav__item">
-            <a href="messages.html" class="rivo-nav__link">
+            <a href="{{route('veiw.messages')}}" class="rivo-nav__link">
               <i class="bi bi-chat-dots-fill"></i>
               <span class="rivo-nav__text">Messages</span>
             </a>

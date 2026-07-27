@@ -17,9 +17,17 @@ class navbar extends Component
      */
     public function __construct()
     {
-       $user_id = Auth::user()->id;
+         $this->cart = collect();
+        $this->number_rows = 0;
+        
+        if(Auth::check()){
+
+      $user_id = Auth::user()->id;
       $this->cart = Cart::where('user_id' , $user_id)->with('product.image')->get() ;
       $this->number_rows = Cart::where('user_id' , $user_id)->count();
+
+        }
+
     }
 
     /**

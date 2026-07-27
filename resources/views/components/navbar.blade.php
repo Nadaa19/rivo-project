@@ -153,7 +153,7 @@
                         @endphp
 
 
-                        @foreach ( $cart as $cartt  )
+ @foreach ( $cart as $cartt  )
                              <div class="cart-entry">
                           <a href="#" class="image">
                             <img src="{{asset('storage/' . $cartt->product['image'][0]['imgName'])}}"  alt="">
@@ -172,6 +172,8 @@
                             $total+=$sub_total
                         @endphp
                         @endforeach
+
+
 
 
 
@@ -246,8 +248,8 @@
                   </ul>
                 </li>
                 <li>
-                  <a href="about.html">
-                  About
+                  <a href="{{route('login.form')}}">
+                  Dashboard
                   </a>
                 </li>
                 <li>
